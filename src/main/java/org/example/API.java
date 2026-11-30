@@ -1,9 +1,11 @@
 package org.example;
 
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 
 public class API {
     private final String BASE_URL = "https://pokeapi.co/api/v2/";
@@ -13,12 +15,17 @@ public class API {
         this.client = HttpClient.newHttpClient();
     }
 
-    public String getPokemonByName(String name) throws URISyntaxException {
+    public String getPokemonByName(String name) throws URISyntaxException, IOException, InterruptedException {
         //buildato la richiesta
         HttpRequest httpRequest = HttpRequest.newBuilder()
                 .GET()
                 .uri(new URI(BASE_URL + "pokemon/" + name))
                 .build();
+
+        HttpResponse<String> httpResponse = client.send(httpRequest, HttpResponse.BodyHandlers.ofString())
+
+
+
 
 
 
