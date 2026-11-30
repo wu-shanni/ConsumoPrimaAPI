@@ -7,7 +7,7 @@ void main(){
     API api = new API();
 
     try{
-        println(api.getPokemonByName("pikachu"));
+        println(api.getPokemonByName("charizard"));
 
     } catch (Exception e){
         System.err.println(e.getMessage());             //err lo scrive in rosso
