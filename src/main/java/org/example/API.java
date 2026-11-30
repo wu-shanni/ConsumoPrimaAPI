@@ -1,5 +1,7 @@
 package org.example;
 
+import com.google.gson.Gson;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -15,7 +17,7 @@ public class API {
         this.client = HttpClient.newHttpClient();
     }
 
-    public String getPokemonByName(String name) throws URISyntaxException, IOException, InterruptedException {
+    public Pokemon getPokemonByName(String name) throws URISyntaxException, IOException, InterruptedException {
         //buildato la richiesta
         HttpRequest httpRequest = HttpRequest.newBuilder()
                 .GET()
@@ -28,11 +30,10 @@ public class API {
         if(httpResponse.statusCode() != 200)
             throw new RuntimeException("Error " + httpResponse.statusCode() + "\n");
 
+        Gson gson = new Gson();
 
+        return gson.fromJson(httpResponse.body(), Pokemon.class);          //gli passiamo la struttura della classe
 
-
-
-        return httpResponse.body();
     }
 
 
