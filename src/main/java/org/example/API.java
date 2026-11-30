@@ -19,16 +19,20 @@ public class API {
         //buildato la richiesta
         HttpRequest httpRequest = HttpRequest.newBuilder()
                 .GET()
+                //.POST(HttpRequest.BodyPublishers.ofString(name))  --> da Errore 403
                 .uri(new URI(BASE_URL + "pokemon/" + name))
                 .build();
 
-        HttpResponse<String> httpResponse = client.send(httpRequest, HttpResponse.BodyHandlers.ofString())
+        HttpResponse<String> httpResponse = client.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+
+        if(httpResponse.statusCode() != 200)
+            throw new RuntimeException("Error " + httpResponse.statusCode() + "\n");
 
 
 
 
 
-
+        return httpResponse.body();
     }
 
 
